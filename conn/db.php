@@ -1,9 +1,10 @@
 <?php
+require_once __DIR__ . "/../config/env.php";
 
-$host = "localhost";
-$dbname = "ShopMaster_PHP_Native";
-$username = "root";
-$password = "";
+$host = env("DB_HOST", "localhost");
+$dbname = env("DB_NAME", "ShopMaster_PHP_Native");
+$username = env("DB_USER", "root");
+$password = env("DB_PASS", "");
 
 try {
 
@@ -16,7 +17,9 @@ try {
     // echo " Connected to the database successfully!";
 } catch (PDOException $e) {
   
-    die(" Database connection failed: " . $e->getMessage());
+    error_log("Database connection failed: " . $e->getMessage());
+    http_response_code(500);
+    die(json_encode(["status" => false, "error" => "Database connection failed"]));
 }
 
 
