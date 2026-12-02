@@ -1,7 +1,8 @@
 <?php
 header("Content-Type: application/json");
 require_once "../conn/db.php";
-require_once "../vendor/autoload.php";
+require_once __DIR__ . "/../vendor/autoload.php";
+require_once __DIR__ . "/../config/env.php";
 
 use Firebase\JWT\JWT;
 
@@ -19,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 
         if ($user && password_verify($password, $user['password'])) {
             
-            $secret_key = "ShopMasterSecretKey123";
+            $secret_key = env("JWT_SECRET");
 
           
             $payload = [

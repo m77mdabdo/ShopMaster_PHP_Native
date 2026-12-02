@@ -1,6 +1,8 @@
 <?php
+require_once __DIR__ . '/../config/env.php';
+
 return [
-    "client_id" => "ARihnaQQaoScCEgnFaQJMpFGJL6NUqLiak7oD2XyFHiID4PGhIwfxbI9U7tYw-XegJlC__-P3OVv3E0d",
-    "client_secret" => "EKdMdsvRK4yiURzMlfvgfyph3DkbBiVYIfTY_4VNQP3xrV6LlTnse6z_qMFrayPtk5kkODq08L5bKXKV",
-    "sandbox" => true,
+    "client_id" => env('PAYPAL_CLIENT_ID'),
+    "client_secret" => env('PAYPAL_CLIENT_SECRET'),
+    "sandbox" => env('PAYPAL_SANDBOX', true),
 ];

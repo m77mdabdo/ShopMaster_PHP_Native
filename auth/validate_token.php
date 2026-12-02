@@ -3,12 +3,13 @@ header("Content-Type: application/json");
 
 // Load the JWT library
 require_once __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/../config/env.php';
 
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
 
 
-$secret_key = "ShopMasterSecretKey123";
+$secret_key = env("JWT_SECRET");
 
 
 $headers = getallheaders();

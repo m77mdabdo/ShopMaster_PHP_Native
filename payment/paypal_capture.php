@@ -3,7 +3,7 @@ header("Content-Type: application/json");
 require_once __DIR__ . "/../conn/db.php";
 require_once __DIR__ . "/../vendor/autoload.php";
 
-$config = require __DIR__ . "/../config/paypal.php";
+$config = require __DIR__ . "/config.php";
 $baseUrl = $config['sandbox']
     ? "https://api.sandbox.paypal.com"
     : "https://api.paypal.com";
